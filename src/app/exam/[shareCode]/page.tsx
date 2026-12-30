@@ -31,6 +31,7 @@ import type {
   ExamResponse,
 } from "@/lib/types";
 import { useAuth } from "@/components/AuthContext";
+import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
@@ -45,6 +46,7 @@ function StudentExamContent() {
   const shareCode = decodeURIComponent(params?.shareCode ?? "").toUpperCase();
 
   const { auth, hydrated, updateAuth } = useAuth();
+  const { t, isRtl } = useLanguage();
   const { success, error: toastError } = useToast();
 
   const [phase, setPhase] = useState<Phase>("intro");
@@ -241,8 +243,8 @@ function StudentExamContent() {
           href="/"
           className="inline-flex items-center gap-1 text-xs font-medium text-[#5a6573] hover:text-[#0b0f14]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Back to Home
+          <ArrowLeft className={`h-3.5 w-3.5 ${isRtl ? "rotate-180" : ""}`} />
+          {t.common.backToHome}
         </Link>
 
         {error !== null && (
@@ -276,7 +278,9 @@ function StudentExamContent() {
                       : "border-[#e2e6eb] bg-[#f7f8fa] text-[#5a6573]"
                   }`}
                 >
-                  {exam.retriable ? "Retries allowed" : "Single attempt"}
+                  {exam.retriable
+                    ? t.studentExam.retriesAllowed
+                    : t.studentExam.singleAttempt}
                 </span>
               </div>
 
@@ -294,7 +298,7 @@ function StudentExamContent() {
                   <Clock className="mt-0.5 h-4 w-4 text-[#1b4a80]" />
                   <div>
                     <p className="text-[11px] font-medium uppercase tracking-wider text-[#5a6573]">
-                      Duration
+                      {t.studentExam.duration}
                     </p>
                     <p className="text-sm font-medium text-[#0b0f14]">
                       {formatDuration(exam.durationSeconds)}
@@ -305,14 +309,14 @@ function StudentExamContent() {
                   <Calendar className="mt-0.5 h-4 w-4 text-[#1b4a80]" />
                   <div>
                     <p className="text-[11px] font-medium uppercase tracking-wider text-[#5a6573]">
-                      Schedule Window
+                      {t.studentExam.scheduleWindow}
                     </p>
                     <p className="text-xs font-medium text-[#0b0f14]">
                       {exam.startDate || exam.endDate
                         ? `${formatDateTime(
                             exam.startDate
                           )} → ${formatDateTime(exam.endDate)}`
-                        : "Open now"}
+                        : t.studentExam.openNow}
                     </p>
                   </div>
                 </div>
@@ -325,9 +329,9 @@ function StudentExamContent() {
                     className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[#0b0f14]"
                   >
                     <User className="h-3.5 w-3.5 text-[#1b4a80]" />
-                    Student ID (UUID){" "}
+                    {t.studentExam.studentIdLabel}{" "}
                     <span className="font-normal text-[#5a6573]">
-                      — temporary until auth login is wired
+                      — {t.studentExam.studentIdHint}
                     </span>
                   </label>
                   <input
@@ -349,12 +353,14 @@ function StudentExamContent() {
                   {starting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Starting...
+                      {t.studentExam.starting}
                     </>
                   ) : (
                     <>
-                      <span>Start / Resume Exam</span>
-                      <ArrowRight className="h-4 w-4" />
+                      <span>{t.studentExam.startResumeBtn}</span>
+                      <ArrowRight
+                        className={`h-4 w-4 ${isRtl ? "rotate-180" : ""}`}
+                      />
                     </>
                   )}
                 </button>
@@ -474,7 +480,7 @@ function StudentExamContent() {
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#1b4a80] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#153b66]"
             >
               <Send className="h-3.5 w-3.5" />
-              Submit Exam
+              {t.studentExam.submitExam}
             </button>
           </div>
         </div>
@@ -590,8 +596,10 @@ function StudentExamContent() {
                 onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
                 className="inline-flex items-center gap-1 rounded-lg border border-[#e2e6eb] bg-white px-3.5 py-2 text-xs font-medium text-[#0b0f14] hover:bg-[#f7f8fa] disabled:opacity-40"
               >
-                <ChevronLeft className="h-4 w-4" />
-                Previous
+                <ChevronLeft
+                  className={`h-4 w-4 ${isRtl ? "rotate-180" : ""}`}
+                />
+                {t.studentExam.previous}
               </button>
 
               <button
@@ -605,7 +613,9 @@ function StudentExamContent() {
                 }`}
               >
                 <SkipForward className="h-3.5 w-3.5" />
-                {currentAnswer === null ? "Skipped" : "Skip Question"}
+                {currentAnswer === null
+                  ? t.studentExam.skippedLabel
+                  : t.studentExam.skipQuestion}
               </button>
 
               {currentIndex < questions.length - 1 ? (
@@ -618,8 +628,10 @@ function StudentExamContent() {
                   }
                   className="inline-flex items-center gap-1 rounded-lg bg-[#0b0f14] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1c2430]"
                 >
-                  Next
-                  <ChevronRight className="h-4 w-4" />
+                  {t.common.next}
+                  <ChevronRight
+                    className={`h-4 w-4 ${isRtl ? "rotate-180" : ""}`}
+                  />
                 </button>
               ) : (
                 <button
@@ -628,7 +640,7 @@ function StudentExamContent() {
                   className="inline-flex items-center gap-1.5 rounded-lg bg-[#1b4a80] px-4 py-2 text-xs font-medium text-white hover:bg-[#153b66]"
                 >
                   <Send className="h-3.5 w-3.5" />
-                  Finish & Submit
+                  {t.studentExam.finishSubmit}
                 </button>
               )}
             </div>
