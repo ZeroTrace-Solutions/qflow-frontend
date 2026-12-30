@@ -19,6 +19,7 @@ import type {
   QuestionResponse,
   QuestionType,
 } from "@/lib/types";
+import { useLanguage } from "./LanguageContext";
 import { useToast } from "./ToastContext";
 import { ErrorBanner } from "./ErrorBanner";
 import { ImageUploader } from "./ImageUploader";
@@ -38,6 +39,7 @@ export function QuestionBankPanel({
   onAttachedChange,
   onBankChange,
 }: QuestionBankPanelProps) {
+  const { t } = useLanguage();
   const { success, error: toastError } = useToast();
 
   // Reorder / save state
@@ -261,14 +263,10 @@ export function QuestionBankPanel({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e2e6eb] pb-4">
           <div>
             <h2 className="text-base font-semibold text-[#0b0f14]">
-              Exam Questions ({attached.length})
+              {t.examBuilder.examQuestions} ({attached.length})
             </h2>
             <p className="text-xs text-[#5a6573]">
-              Reorder questions and click Save Order to persist via{" "}
-              <code className="font-mono text-[11px]">
-                PUT /exams/&#123;id&#125;/questions
-              </code>
-              .
+              {t.examBuilder.reorderHint}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -284,7 +282,7 @@ export function QuestionBankPanel({
                 ) : (
                   <Save className="h-3.5 w-3.5" />
                 )}
-                Save Order
+                {t.examBuilder.saveOrder}
               </button>
             )}
             <button
@@ -295,12 +293,12 @@ export function QuestionBankPanel({
               {showCreateForm ? (
                 <>
                   <X className="h-3.5 w-3.5" />
-                  Close Form
+                  {t.examBuilder.closeForm}
                 </>
               ) : (
                 <>
                   <Plus className="h-3.5 w-3.5" />
-                  New Question
+                  {t.examBuilder.newQuestion}
                 </>
               )}
             </button>
@@ -609,10 +607,10 @@ export function QuestionBankPanel({
       <section className="rounded-xl border border-[#e2e6eb] bg-white p-5">
         <div className="border-b border-[#e2e6eb] pb-3">
           <h2 className="text-base font-semibold text-[#0b0f14]">
-            Question Bank ({bank.length})
+            {t.examBuilder.questionBank} ({bank.length})
           </h2>
           <p className="text-xs text-[#5a6573]">
-            Attach existing questions to this exam or manage your reusable pool.
+            {t.examBuilder.questionBankDesc}
           </p>
         </div>
 

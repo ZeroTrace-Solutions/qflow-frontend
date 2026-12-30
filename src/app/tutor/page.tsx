@@ -27,6 +27,7 @@ import {
 } from "@/lib/format";
 import type { ExamResponse, PageResponse } from "@/lib/types";
 import { useAuth } from "@/components/AuthContext";
+import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { ImageUploader } from "@/components/ImageUploader";
@@ -34,6 +35,7 @@ import { ImageUploader } from "@/components/ImageUploader";
 export default function TutorDashboardPage() {
   const router = useRouter();
   const { hydrated, hasCredential, openModal } = useAuth();
+  const { t } = useLanguage();
   const { success, error: toastError } = useToast();
 
   const [pageData, setPageData] = useState<PageResponse<ExamResponse> | null>(
@@ -140,12 +142,9 @@ export default function TutorDashboardPage() {
       <div className="flex flex-col justify-between gap-4 border-b border-[#e2e6eb] pb-6 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-[#0b0f14]">
-            Tutor Dashboard
+            {t.tutor.title}
           </h1>
-          <p className="mt-1 text-sm text-[#5a6573]">
-            Create exams, attach questions, publish share codes, and track
-            leaderboards.
-          </p>
+          <p className="mt-1 text-sm text-[#5a6573]">{t.tutor.subtitle}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Link
@@ -153,7 +152,7 @@ export default function TutorDashboardPage() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e6eb] bg-white px-3 py-2 text-xs font-medium text-[#0b0f14] transition-colors hover:bg-[#f7f8fa]"
           >
             <KeyRound className="h-3.5 w-3.5" />
-            API Keys
+            {t.nav.apiKeys}
           </Link>
           <button
             type="button"
@@ -164,7 +163,7 @@ export default function TutorDashboardPage() {
             <RefreshCw
               className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
             />
-            Refresh
+            {t.common.refresh}
           </button>
           <button
             type="button"
@@ -172,7 +171,7 @@ export default function TutorDashboardPage() {
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#1b4a80] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#153b66]"
           >
             <Plus className="h-3.5 w-3.5" />
-            Create Exam
+            {t.tutor.createExam}
           </button>
         </div>
       </div>
@@ -183,13 +182,10 @@ export default function TutorDashboardPage() {
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-sm font-semibold text-[#1b4a80]">
-                Authentication Required
+                {t.tutor.authRequiredTitle}
               </h2>
               <p className="mt-1 text-xs text-[#1b4a80]/80">
-                Paste a Bearer JWT token or an{" "}
-                <code className="font-mono">X-API-Key</code> (
-                <code className="font-mono">qf_...</code>) to load and manage
-                your exams.
+                {t.tutor.authRequiredDesc}
               </p>
             </div>
             <button
@@ -198,7 +194,7 @@ export default function TutorDashboardPage() {
               className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1b4a80] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#153b66]"
             >
               <KeyRound className="h-3.5 w-3.5" />
-              Configure Auth
+              {t.tutor.configureAuth}
             </button>
           </div>
         </div>
@@ -462,11 +458,11 @@ export default function TutorDashboardPage() {
                                 : "border-[#e2e6eb] bg-[#f7f8fa] text-[#5a6573]"
                             }`}
                           >
-                            {published ? "Published" : "Draft"}
+                            {published ? t.common.published : t.common.draft}
                           </span>
                           {exam.retriable && (
                             <span className="inline-flex items-center rounded-full border border-[#c5d7ec] bg-[#eef4fb] px-2 py-0.5 text-[11px] font-medium text-[#1b4a80]">
-                              Retriable
+                              {t.common.retriable}
                             </span>
                           )}
                         </div>
@@ -512,14 +508,14 @@ export default function TutorDashboardPage() {
                           className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e6eb] bg-white px-3 py-1.5 text-xs font-medium text-[#0b0f14] transition-colors hover:bg-[#f7f8fa]"
                         >
                           <FileEdit className="h-3.5 w-3.5" />
-                          Edit & Questions
+                          {t.tutor.editAndQuestions}
                         </Link>
                         <Link
                           href={`/tutor/exams/${exam.id}/leaderboard`}
                           className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e6eb] bg-white px-3 py-1.5 text-xs font-medium text-[#0b0f14] transition-colors hover:bg-[#f7f8fa]"
                         >
                           <Trophy className="h-3.5 w-3.5" />
-                          Leaderboard
+                          {t.tutor.leaderboard}
                         </Link>
                       </div>
                     </div>

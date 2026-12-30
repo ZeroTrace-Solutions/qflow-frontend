@@ -22,12 +22,14 @@ import {
 } from "@/lib/format";
 import type { ApiKeyResponse, CreatedApiKeyResponse } from "@/lib/types";
 import { useAuth } from "@/components/AuthContext";
+import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 export default function ApiKeysPage() {
   const { hydrated, hasCredential, openModal } = useAuth();
+  const { t, isRtl } = useLanguage();
   const { success, error: toastError } = useToast();
 
   const [keys, setKeys] = useState<ApiKeyResponse[]>([]);
@@ -135,19 +137,16 @@ export default function ApiKeysPage() {
             href="/tutor"
             className="inline-flex items-center gap-1 text-xs font-medium text-[#5a6573] hover:text-[#0b0f14]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Dashboard
+            <ArrowLeft className={`h-3.5 w-3.5 ${isRtl ? "rotate-180" : ""}`} />
+            {t.common.backToDashboard}
           </Link>
           <div className="mt-2 flex items-center gap-2">
             <KeyRound className="h-5 w-5 text-[#1b4a80]" />
             <h1 className="text-2xl font-semibold tracking-tight text-[#0b0f14]">
-              API Keys
+              {t.apiKeys.title}
             </h1>
           </div>
-          <p className="mt-1 text-sm text-[#5a6573]">
-            Create long-lived <code className="font-mono text-xs">qf_...</code>{" "}
-            keys for AI agents and external integrations.
-          </p>
+          <p className="mt-1 text-sm text-[#5a6573]">{t.apiKeys.subtitle}</p>
         </div>
         <button
           type="button"
@@ -158,7 +157,7 @@ export default function ApiKeysPage() {
           <RefreshCw
             className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
           />
-          Refresh
+          {t.common.refresh}
         </button>
       </div>
 
@@ -198,7 +197,7 @@ export default function ApiKeysPage() {
         className="mt-6 rounded-xl border border-[#e2e6eb] bg-white p-5"
       >
         <h2 className="text-sm font-semibold text-[#0b0f14]">
-          Create New API Key
+          {t.apiKeys.createTitle}
         </h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-12">
           <div className="sm:col-span-6">

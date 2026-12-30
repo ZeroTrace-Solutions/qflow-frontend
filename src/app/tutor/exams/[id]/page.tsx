@@ -25,6 +25,7 @@ import type {
   QuestionResponse,
 } from "@/lib/types";
 import { useAuth } from "@/components/AuthContext";
+import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { ImageUploader } from "@/components/ImageUploader";
@@ -37,6 +38,7 @@ function ExamBuilderContent() {
   const examId = params?.id ?? "";
 
   const { hydrated, hasCredential } = useAuth();
+  const { t, isRtl } = useLanguage();
   const { success, error: toastError } = useToast();
 
   const [exam, setExam] = useState<ExamResponse | null>(null);
@@ -190,8 +192,8 @@ function ExamBuilderContent() {
             href="/tutor"
             className="inline-flex items-center gap-1 text-xs font-medium text-[#5a6573] hover:text-[#0b0f14]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Dashboard
+            <ArrowLeft className={`h-3.5 w-3.5 ${isRtl ? "rotate-180" : ""}`} />
+            {t.common.backToDashboard}
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-2.5">
             <h1 className="text-2xl font-semibold tracking-tight text-[#0b0f14]">
@@ -205,7 +207,7 @@ function ExamBuilderContent() {
                     : "border-[#e2e6eb] bg-[#f7f8fa] text-[#5a6573]"
                 }`}
               >
-                {exam.shareCode ? "Published" : "Draft"}
+                {exam.shareCode ? t.common.published : t.common.draft}
               </span>
             )}
           </div>
@@ -228,7 +230,7 @@ function ExamBuilderContent() {
                   className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e6eb] bg-white px-3 py-2 text-xs font-medium text-[#0b0f14] hover:bg-[#f7f8fa]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
-                  Preview
+                  {t.examBuilder.preview}
                 </Link>
               </>
             ) : (
@@ -243,7 +245,7 @@ function ExamBuilderContent() {
                 ) : (
                   <Globe className="h-3.5 w-3.5" />
                 )}
-                {publishing ? "Publishing..." : "Publish Exam"}
+                {publishing ? t.examBuilder.publishing : t.examBuilder.publishExam}
               </button>
             )}
             <Link
@@ -251,7 +253,7 @@ function ExamBuilderContent() {
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e6eb] bg-white px-3 py-2 text-xs font-medium text-[#0b0f14] hover:bg-[#f7f8fa]"
             >
               <Trophy className="h-3.5 w-3.5" />
-              Leaderboard
+              {t.tutor.leaderboard}
             </Link>
             <button
               type="button"
@@ -259,7 +261,7 @@ function ExamBuilderContent() {
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#fecdca] bg-white px-3 py-2 text-xs font-medium text-[#b42318] hover:bg-[#fef3f2]"
             >
               <Trash2 className="h-3.5 w-3.5" />
-              Delete
+              {t.common.delete}
             </button>
           </div>
         )}
@@ -281,7 +283,7 @@ function ExamBuilderContent() {
             className="h-fit space-y-4 rounded-xl border border-[#e2e6eb] bg-white p-5 lg:col-span-4"
           >
             <h2 className="border-b border-[#e2e6eb] pb-3 text-base font-semibold text-[#0b0f14]">
-              Exam Settings
+              {t.examBuilder.settings}
             </h2>
 
             <div>
@@ -410,7 +412,7 @@ function ExamBuilderContent() {
               ) : (
                 <Save className="h-3.5 w-3.5" />
               )}
-              {saving ? "Saving..." : "Save Changes"}
+              {saving ? t.common.saving : t.examBuilder.saveChanges}
             </button>
           </form>
 

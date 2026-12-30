@@ -19,12 +19,14 @@ import type {
   PageResponse,
 } from "@/lib/types";
 import { useAuth } from "@/components/AuthContext";
+import { useLanguage } from "@/components/LanguageContext";
 import { ErrorBanner } from "@/components/ErrorBanner";
 
 function LeaderboardContent() {
   const params = useParams<{ id: string }>();
   const examId = params?.id ?? "";
   const { hydrated, hasCredential } = useAuth();
+  const { t, isRtl } = useLanguage();
 
   const [exam, setExam] = useState<ExamResponse | null>(null);
   const [data, setData] =
@@ -70,13 +72,13 @@ function LeaderboardContent() {
             href={`/tutor/exams/${examId}`}
             className="inline-flex items-center gap-1 text-xs font-medium text-[#5a6573] hover:text-[#0b0f14]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Exam Builder
+            <ArrowLeft className={`h-3.5 w-3.5 ${isRtl ? "rotate-180" : ""}`} />
+            {t.common.backToExamBuilder}
           </Link>
           <div className="mt-2 flex items-center gap-2">
             <Trophy className="h-5 w-5 text-[#1b4a80]" />
             <h1 className="text-2xl font-semibold tracking-tight text-[#0b0f14]">
-              Leaderboard
+              {t.leaderboard.title}
             </h1>
           </div>
           {exam && (
@@ -93,7 +95,7 @@ function LeaderboardContent() {
           <RefreshCw
             className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
           />
-          Refresh
+          {t.common.refresh}
         </button>
       </div>
 
@@ -128,11 +130,21 @@ function LeaderboardContent() {
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-[#e2e6eb] bg-[#f7f8fa] text-xs font-medium uppercase tracking-wider text-[#5a6573]">
                   <tr>
-                    <th className="w-20 px-4 py-3">Rank</th>
-                    <th className="px-4 py-3">Student</th>
-                    <th className="px-4 py-3 text-right">Score</th>
-                    <th className="px-4 py-3 text-right">Time Taken</th>
-                    <th className="px-4 py-3 text-right">Finished</th>
+                    <th className="w-20 px-4 py-3 text-start">
+                      {t.leaderboard.rank}
+                    </th>
+                    <th className="px-4 py-3 text-start">
+                      {t.leaderboard.student}
+                    </th>
+                    <th className="px-4 py-3 text-end">
+                      {t.leaderboard.score}
+                    </th>
+                    <th className="px-4 py-3 text-end">
+                      {t.leaderboard.timeTaken}
+                    </th>
+                    <th className="px-4 py-3 text-end">
+                      {t.leaderboard.finished}
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#e2e6eb]">
