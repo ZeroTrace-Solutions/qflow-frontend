@@ -15,6 +15,7 @@ import {
 import { authApi } from "@/lib/api";
 import type { AccountRole } from "@/lib/types";
 import { useAuth } from "@/components/AuthContext";
+import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
@@ -31,6 +32,7 @@ function AuthPageContent() {
     searchParams.get("role") === "tutor" ? "TUTOR" : "STUDENT";
 
   const { setSession } = useAuth();
+  const { t, isRtl } = useLanguage();
   const { success, error: toastError } = useToast();
 
   const [tab, setTab] = useState<Tab>(initialTab);
@@ -67,7 +69,7 @@ function AuthPageContent() {
     e.preventDefault();
     setError(null);
     if (!loginEmail.trim() || !loginPassword) {
-      toastError("Email and password are required.");
+      toastError(t.auth.email + " / " + t.auth.password);
       return;
     }
 
@@ -78,7 +80,7 @@ function AuthPageContent() {
         password: loginPassword,
       });
       setSession(res);
-      success(`Welcome back, ${res.user.name}!`);
+      success(t.auth.welcomeBackToast);
       redirectAfterAuth(res.user.roles);
     } catch (err) {
       setError(err);
@@ -103,8 +105,8 @@ function AuthPageContent() {
       setConfirmTutorOpen(false);
       success(
         selectedRole === "STUDENT"
-          ? `Welcome to QFlow, ${res.user.name}! You're ready to join an exam.`
-          : `Account created! Welcome, ${res.user.name}.`
+          ? t.auth.welcomeStudentToast
+          : t.auth.welcomeTeacherToast
       );
       redirectAfterAuth(res.user.roles);
     } catch (err) {
@@ -120,19 +122,14 @@ function AuthPageContent() {
     setError(null);
 
     if (username.trim().length < 3 || username.trim().length > 100) {
-      toastError("Username must be between 3 and 100 characters.");
+      toastError(t.auth.usernameTutorHint);
       return;
     }
     if (regPassword.length < 8) {
-      toastError("Password must be at least 8 characters.");
-      return;
-    }
-    if (!name.trim() || !regEmail.trim()) {
-      toastError("Full name and email are required.");
+      toastError(t.auth.password + " " + t.auth.passwordMinHint);
       return;
     }
 
-    // Extra friendly safety check before creating a Tutor account
     if (role === "TUTOR") {
       setConfirmTutorOpen(true);
       return;
@@ -147,25 +144,25 @@ function AuthPageContent() {
         href="/"
         className="inline-flex items-center gap-1 text-xs font-medium text-[#5a6573] hover:text-[#0b0f14]"
       >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        Back to Home
+        <ArrowLeft className={`h-3.5 w-3.5 ${isRtl ? "rotate-180" : ""}`} />
+        {t.common.backToHome}
       </Link>
 
       <div className="mt-5 rounded-xl border border-[#e2e6eb] bg-white p-6 sm:p-7">
         <div className="text-center">
           <h1 className="text-2xl font-semibold tracking-tight text-[#0b0f14]">
             {tab === "login"
-              ? "Welcome back"
+              ? t.auth.welcomeBack
               : role === "STUDENT"
-              ? "Create your student account"
-              : "Create a teacher account"}
+              ? t.auth.createStudentTitle
+              : t.auth.createTeacherTitle}
           </h1>
           <p className="mt-1 text-xs text-[#5a6573]">
             {tab === "login"
-              ? "Sign in to join exams or manage your classes."
+              ? t.auth.loginSubtitle
               : role === "STUDENT"
-              ? "Join exams with a code from your teacher and see your score."
-              : "For teachers and tutors who create and publish exams."}
+              ? t.auth.studentSubtitle
+              : t.auth.teacherSubtitle}
           </p>
         </div>
 
@@ -183,7 +180,7 @@ function AuthPageContent() {
                 : "text-[#5a6573] hover:text-[#0b0f14]"
             }`}
           >
-            Sign In
+            {t.auth.signInTab}
           </button>
           <button
             type="button"
@@ -197,7 +194,7 @@ function AuthPageContent() {
                 : "text-[#5a6573] hover:text-[#0b0f14]"
             }`}
           >
-            Sign Up
+            {t.auth.signUpTab}
           </button>
         </div>
 
@@ -216,7 +213,7 @@ function AuthPageContent() {
                 htmlFor="login-email"
                 className="mb-1 block text-xs font-medium text-[#0b0f14]"
               >
-                Email
+                {t.auth.email}
               </label>
               <input
                 id="login-email"
@@ -235,7 +232,7 @@ function AuthPageContent() {
                 htmlFor="login-password"
                 className="mb-1 block text-xs font-medium text-[#0b0f14]"
               >
-                Password
+                {t.auth.password}
               </label>
               <div className="relative">
                 <input
@@ -246,13 +243,15 @@ function AuthPageContent() {
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-lg border border-[#e2e6eb] bg-[#f7f8fa] px-3 py-2 pr-10 text-sm text-[#0b0f14] placeholder:text-[#8a94a2] focus:border-[#1b4a80] focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-[#e2e6eb] bg-[#f7f8fa] px-3 py-2 pe-10 text-sm text-[#0b0f14] placeholder:text-[#8a94a2] focus:border-[#1b4a80] focus:bg-white focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute inset-y-0 right-0 flex items-center px-3 text-[#8a94a2] hover:text-[#0b0f14]"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute inset-y-0 end-0 flex items-center px-3 text-[#8a94a2] hover:text-[#0b0f14]"
+                  aria-label={
+                    showPassword ? t.auth.hidePassword : t.auth.showPassword
+                  }
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -269,7 +268,7 @@ function AuthPageContent() {
               className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#1b4a80] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#153b66] disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-              {submitting ? "Signing in..." : "Sign In"}
+              {submitting ? t.auth.signingIn : t.auth.signInBtn}
             </button>
           </form>
         ) : (
@@ -283,12 +282,12 @@ function AuthPageContent() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <p className="text-sm font-semibold text-[#0b0f14]">
-                      Student Account
+                      {t.auth.studentCardTitle}
                     </p>
                     <CheckCircle2 className="h-4 w-4 text-[#1b4a80]" />
                   </div>
                   <p className="mt-0.5 text-xs text-[#5a6573]">
-                    Great for taking exams and quizzes shared by your teacher.
+                    {t.auth.studentCardDesc}
                   </p>
                 </div>
               </div>
@@ -298,11 +297,10 @@ function AuthPageContent() {
                   <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#b54708]" />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-[#0b0f14]">
-                      Teacher / Tutor Account
+                      {t.auth.tutorWarnTitle}
                     </p>
                     <p className="mt-0.5 text-xs text-[#5a6573]">
-                      This account is for teachers who create exams. If you are
-                      a student taking a test, switch back to Student!
+                      {t.auth.tutorWarnDesc}
                     </p>
                     <button
                       type="button"
@@ -310,7 +308,7 @@ function AuthPageContent() {
                       className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-[#1b4a80] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#153b66]"
                     >
                       <GraduationCap className="h-3.5 w-3.5" />
-                      I&apos;m a student — switch back
+                      {t.auth.switchBackStudent}
                     </button>
                   </div>
                 </div>
@@ -322,7 +320,7 @@ function AuthPageContent() {
                 htmlFor="reg-name"
                 className="mb-1 block text-xs font-medium text-[#0b0f14]"
               >
-                Full Name
+                {t.auth.fullName}
               </label>
               <input
                 id="reg-name"
@@ -332,7 +330,7 @@ function AuthPageContent() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={
-                  role === "STUDENT" ? "e.g. Sara Ahmed" : "e.g. Ada Lovelace"
+                  role === "STUDENT" ? "Sara Ahmed" : "Ada Lovelace"
                 }
                 className="w-full rounded-lg border border-[#e2e6eb] bg-[#f7f8fa] px-3 py-2 text-sm text-[#0b0f14] placeholder:text-[#8a94a2] focus:border-[#1b4a80] focus:bg-white focus:outline-none"
               />
@@ -343,7 +341,7 @@ function AuthPageContent() {
                 htmlFor="reg-username"
                 className="mb-1 block text-xs font-medium text-[#0b0f14]"
               >
-                Username
+                {t.auth.username}
               </label>
               <input
                 id="reg-username"
@@ -354,15 +352,13 @@ function AuthPageContent() {
                 autoComplete="username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder={
-                  role === "STUDENT" ? "e.g. sara_2026" : "e.g. prof_ada"
-                }
+                placeholder={role === "STUDENT" ? "sara_2026" : "prof_ada"}
                 className="w-full rounded-lg border border-[#e2e6eb] bg-[#f7f8fa] px-3 py-2 font-mono text-xs text-[#0b0f14] placeholder:font-sans placeholder:text-[#8a94a2] focus:border-[#1b4a80] focus:bg-white focus:outline-none"
               />
               <p className="mt-1 text-[11px] text-[#5a6573]">
                 {role === "STUDENT"
-                  ? "Pick a simple name without spaces (at least 3 letters)."
-                  : "3 to 100 characters, unique across QFlow."}
+                  ? t.auth.usernameStudentHint
+                  : t.auth.usernameTutorHint}
               </p>
             </div>
 
@@ -371,7 +367,7 @@ function AuthPageContent() {
                 htmlFor="reg-email"
                 className="mb-1 block text-xs font-medium text-[#0b0f14]"
               >
-                Email
+                {t.auth.email}
               </label>
               <input
                 id="reg-email"
@@ -382,8 +378,8 @@ function AuthPageContent() {
                 onChange={(e) => setRegEmail(e.target.value)}
                 placeholder={
                   role === "STUDENT"
-                    ? "Your email (ask a parent if needed)"
-                    : "teacher@school.edu"
+                    ? t.auth.studentEmailPlaceholder
+                    : t.auth.tutorEmailPlaceholder
                 }
                 className="w-full rounded-lg border border-[#e2e6eb] bg-[#f7f8fa] px-3 py-2 text-sm text-[#0b0f14] placeholder:text-[#8a94a2] focus:border-[#1b4a80] focus:bg-white focus:outline-none"
               />
@@ -394,9 +390,9 @@ function AuthPageContent() {
                 htmlFor="reg-password"
                 className="mb-1 block text-xs font-medium text-[#0b0f14]"
               >
-                Password{" "}
+                {t.auth.password}{" "}
                 <span className="font-normal text-[#5a6573]">
-                  (at least 8 characters)
+                  {t.auth.passwordMinHint}
                 </span>
               </label>
               <div className="relative">
@@ -408,14 +404,16 @@ function AuthPageContent() {
                   autoComplete="new-password"
                   value={regPassword}
                   onChange={(e) => setRegPassword(e.target.value)}
-                  placeholder="Create a strong password"
-                  className="w-full rounded-lg border border-[#e2e6eb] bg-[#f7f8fa] px-3 py-2 pr-10 text-sm text-[#0b0f14] placeholder:text-[#8a94a2] focus:border-[#1b4a80] focus:bg-white focus:outline-none"
+                  placeholder={t.auth.passwordPlaceholder}
+                  className="w-full rounded-lg border border-[#e2e6eb] bg-[#f7f8fa] px-3 py-2 pe-10 text-sm text-[#0b0f14] placeholder:text-[#8a94a2] focus:border-[#1b4a80] focus:bg-white focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute inset-y-0 right-0 flex items-center px-3 text-[#8a94a2] hover:text-[#0b0f14]"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute inset-y-0 end-0 flex items-center px-3 text-[#8a94a2] hover:text-[#0b0f14]"
+                  aria-label={
+                    showPassword ? t.auth.hidePassword : t.auth.showPassword
+                  }
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -431,8 +429,10 @@ function AuthPageContent() {
                 htmlFor="reg-dob"
                 className="mb-1 block text-xs font-medium text-[#0b0f14]"
               >
-                Birthday{" "}
-                <span className="font-normal text-[#5a6573]">(optional)</span>
+                {t.auth.birthday}{" "}
+                <span className="font-normal text-[#5a6573]">
+                  ({t.common.optional})
+                </span>
               </label>
               <input
                 id="reg-dob"
@@ -454,13 +454,12 @@ function AuthPageContent() {
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               {submitting
-                ? "Creating account..."
+                ? t.auth.creatingAccount
                 : role === "STUDENT"
-                ? "Create Student Account"
-                : "Create Teacher Account"}
+                ? t.auth.createStudentBtn
+                : t.auth.createTeacherBtn}
             </button>
 
-            {/* Subtle teacher toggle tucked cleanly below the submit button */}
             {role === "STUDENT" && (
               <div className="border-t border-[#e2e6eb] pt-4 text-center">
                 <button
@@ -468,7 +467,7 @@ function AuthPageContent() {
                   onClick={() => setRole("TUTOR")}
                   className="text-xs text-[#5a6573] transition-colors hover:text-[#0b0f14] hover:underline"
                 >
-                  Are you a teacher or tutor? Switch to a Teacher account
+                  {t.auth.switchToTutorLink}
                 </button>
               </div>
             )}
@@ -479,10 +478,10 @@ function AuthPageContent() {
       {/* Friendly double-check before creating a Tutor account */}
       <ConfirmDialog
         open={confirmTutorOpen}
-        title="Wait — are you a teacher?"
-        description="Teacher accounts are only for making and grading exams. If you are a student trying to take a quiz or exam, choose Student instead!"
-        confirmLabel="Yes, I'm a Teacher"
-        cancelLabel="Go back"
+        title={t.auth.confirmTutorTitle}
+        description={t.auth.confirmTutorDesc}
+        confirmLabel={t.auth.confirmTutorYes}
+        cancelLabel={t.auth.confirmTutorNo}
         loading={submitting}
         onConfirm={() => void submitRegistration("TUTOR")}
         onCancel={() => {
@@ -499,8 +498,7 @@ export default function AuthPage() {
     <Suspense
       fallback={
         <div className="mx-auto flex max-w-md items-center justify-center px-4 py-24 text-sm text-[#5a6573]">
-          <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#1b4a80]" />
-          Loading...
+          <Loader2 className="h-4 w-4 animate-spin text-[#1b4a80]" />
         </div>
       }
     >
