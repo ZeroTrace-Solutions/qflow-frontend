@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AlertCircle, KeyRound, LogIn, ShieldAlert, X } from "lucide-react";
 import { ApiError } from "@/lib/api";
 import { useAuth } from "./AuthContext";
+import { useLanguage } from "./LanguageContext";
 
 interface ErrorBannerProps {
   error: unknown;
@@ -11,20 +12,13 @@ interface ErrorBannerProps {
   className?: string;
 }
 
-const STATUS_HINTS: Record<number, string> = {
-  400: "Check the highlighted fields and try again.",
-  401: "Authentication required or invalid credentials.",
-  403: "You do not have permission to access this resource.",
-  404: "The requested resource could not be found.",
-  409: "Conflict with the current exam or attempt state.",
-};
-
 export function ErrorBanner({
   error,
   onDismiss,
   className = "",
 }: ErrorBannerProps) {
   const { openModal } = useAuth();
+  const { t } = useLanguage();
 
   if (!error) return null;
 
@@ -36,7 +30,15 @@ export function ErrorBanner({
     ? error.message
     : "An unexpected error occurred.";
   const fieldErrors = isApiError ? error.body.fieldErrors : [];
-  const hint = status ? STATUS_HINTS[status] : null;
+
+  const statusHints: Record<number, string> = {
+    400: t.errors[400],
+    401: t.errors[401],
+    403: t.errors[403],
+    404: t.errors[404],
+    409: t.errors[409],
+  };
+  const hint = status ? statusHints[status] : null;
 
   return (
     <div
@@ -78,7 +80,7 @@ export function ErrorBanner({
                 className="inline-flex items-center gap-1.5 rounded-md bg-[#b42318] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#912018]"
               >
                 <LogIn className="h-3.5 w-3.5" />
-                Sign In / Sign Up
+                {t.errors.signInBtn}
               </Link>
               <button
                 type="button"
@@ -86,7 +88,7 @@ export function ErrorBanner({
                 className="inline-flex items-center gap-1.5 rounded-md border border-[#b42318]/30 bg-white px-2.5 py-1.5 text-xs font-medium text-[#b42318] transition-colors hover:bg-[#fee4e2]"
               >
                 <KeyRound className="h-3.5 w-3.5" />
-                Paste Token / API Key
+                {t.errors.pasteTokenBtn}
               </button>
             </div>
           )}
@@ -96,7 +98,7 @@ export function ErrorBanner({
             type="button"
             onClick={onDismiss}
             className="shrink-0 opacity-70 transition-opacity hover:opacity-100"
-            aria-label="Dismiss error"
+            aria-label={t.common.close}
           >
             <X className="h-4 w-4" />
           </button>
