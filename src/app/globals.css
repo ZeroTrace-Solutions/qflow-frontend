@@ -54,6 +54,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html[lang="ar"],
+html[lang="ar"] body {
+  font-family: var(--font-arabic), var(--font-sans);
+}
+
 ::selection {
   background-color: var(--zenith-soft);
   color: var(--zenith);
