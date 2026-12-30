@@ -1,0 +1,31 @@
+# Dependencies & build artifacts
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+
+# Version control & editor files
+.git
+.gitignore
+.vscode
+.idea
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local environment secrets (passed as build args in Docker instead)
+.env
+.env.local
+.env.*.local
+
+# Docker & documentation
+Dockerfile
+docker-compose.yml
+docker-compose.yaml
+.dockerignore
+README.md
+AGENTS.md
