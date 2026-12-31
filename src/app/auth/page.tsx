@@ -41,7 +41,7 @@ function AuthPageContent() {
   const [showPassword, setShowPassword] = useState(false);
 
   // Login state
-  const [loginEmail, setLoginEmail] = useState("");
+  const [loginIdentifier, setLoginIdentifier] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
 
   // Register state — always default to STUDENT so kids never pick TUTOR by mistake
@@ -68,17 +68,18 @@ function AuthPageContent() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!loginEmail.trim() || !loginPassword) {
-      toastError(t.auth.email + " / " + t.auth.password);
+    const identifier = loginIdentifier.trim();
+    if (!identifier || !loginPassword) {
+      toastError(t.auth.emailOrUsername + " / " + t.auth.password);
       return;
     }
 
     setSubmitting(true);
     try {
-      const res = await authApi.login({
-        email: loginEmail.trim(),
-        password: loginPassword,
-      });
+      const payload = identifier.includes("@")
+        ? { email: identifier, password: loginPassword }
+        : { username: identifier, password: loginPassword };
+      const res = await authApi.login(payload);
       setSession(res);
       success(t.auth.welcomeBackToast);
       redirectAfterAuth(res.user.roles);
@@ -210,20 +211,21 @@ function AuthPageContent() {
           <form onSubmit={handleLogin} className="mt-5 space-y-4">
             <div>
               <label
-                htmlFor="login-email"
+                htmlFor="login-identifier"
                 className="mb-1 block text-xs font-medium text-[#0b0f14]"
               >
-                {t.auth.email}
+                {t.auth.emailOrUsername}
               </label>
               <input
-                id="login-email"
-                type="email"
+                id="login-identifier"
+                type="text"
+                dir="ltr"
                 required
-                autoComplete="email"
-                value={loginEmail}
-                onChange={(e) => setLoginEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full rounded-lg border border-[#e2e6eb] bg-[#f7f8fa] px-3 py-2 text-sm text-[#0b0f14] placeholder:text-[#8a94a2] focus:border-[#1b4a80] focus:bg-white focus:outline-none"
+                autoComplete="username"
+                value={loginIdentifier}
+                onChange={(e) => setLoginIdentifier(e.target.value)}
+                placeholder={t.auth.emailOrUsernamePlaceholder}
+                className="w-full rounded-lg border border-[#e2e6eb] bg-[#f7f8fa] px-3 py-2 text-start text-sm text-[#0b0f14] placeholder:text-[#8a94a2] focus:border-[#1b4a80] focus:bg-white focus:outline-none"
               />
             </div>
 
