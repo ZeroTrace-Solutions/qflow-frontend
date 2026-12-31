@@ -20,6 +20,8 @@ export const en: Translations = {
     next: "Next",
     copy: "Copy",
     copied: "Copied",
+    copyLink: "Copy Link",
+    linkCopied: "Exam link copied to clipboard",
     remove: "Remove",
     close: "Close",
     optional: "optional",
@@ -36,6 +38,7 @@ export const en: Translations = {
   },
   nav: {
     exams: "Exams",
+    students: "Students",
     apiKeys: "API Keys",
     signIn: "Sign In",
     signOut: "Sign Out",
@@ -84,6 +87,8 @@ export const en: Translations = {
     signInTab: "Sign In",
     signUpTab: "Sign Up",
     email: "Email",
+    emailOrUsername: "Email or Username",
+    emailOrUsernamePlaceholder: "sara_2026 or you@example.com",
     password: "Password",
     passwordMinHint: "(at least 8 characters)",
     fullName: "Full Name",
@@ -227,6 +232,27 @@ export const en: Translations = {
     revokeDesc: "This key will immediately stop working for all requests.",
     revokeConfirmBtn: "Revoke Key",
   },
+  students: {
+    title: "Students",
+    subtitle: "Create and manage student accounts for your classes.",
+    addStudent: "Add Student",
+    createTitle: "Create Student Account",
+    createDesc:
+      "Students can sign in with this username (or email) and password immediately.",
+    generatePassword: "Generate",
+    loading: "Loading students...",
+    emptyTitle: "No students yet",
+    emptyDesc: "Create student accounts here so they can join your exams.",
+    authRequiredDesc:
+      "Sign in as a tutor or configure an X-API-Key to manage students.",
+    nameCol: "Name",
+    usernameCol: "Username",
+    emailCol: "Email",
+    dobCol: "Birthday",
+    createdCol: "Created",
+    createdToast: "Student account created.",
+    studentsCount: "students",
+  },
   studentExam: {
     loadingExam: "Loading exam",
     retriesAllowed: "Retries allowed",
@@ -261,6 +287,14 @@ export const en: Translations = {
     submitDialogDesc:
       "Once submitted, your attempt will be graded immediately.",
     submitDialogConfirm: "Submit & Grade",
+    loginRequiredTitle: "Sign in to take this exam",
+    loginRequiredDesc:
+      "Enter your username (or email) and password to join the exam. New here? Create a free student account below.",
+    signInToContinue: "Sign In & Continue",
+    signedInAs: "Signed in as",
+    tutorPreviewNotice:
+      "You are viewing this exam with a teacher account. Please sign in with a student account to start an attempt.",
+    switchAccountBtn: "Switch to Student Account",
   },
   errors: {
     400: "Check the highlighted fields and try again.",

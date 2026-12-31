@@ -20,6 +20,8 @@ export interface Translations {
     next: string;
     copy: string;
     copied: string;
+    copyLink: string;
+    linkCopied: string;
     remove: string;
     close: string;
     optional: string;
@@ -36,6 +38,7 @@ export interface Translations {
   };
   nav: {
     exams: string;
+    students: string;
     apiKeys: string;
     signIn: string;
     signOut: string;
@@ -78,6 +81,8 @@ export interface Translations {
     signInTab: string;
     signUpTab: string;
     email: string;
+    emailOrUsername: string;
+    emailOrUsernamePlaceholder: string;
     password: string;
     passwordMinHint: string;
     fullName: string;
@@ -207,6 +212,25 @@ export interface Translations {
     revokeDesc: string;
     revokeConfirmBtn: string;
   };
+  students: {
+    title: string;
+    subtitle: string;
+    addStudent: string;
+    createTitle: string;
+    createDesc: string;
+    generatePassword: string;
+    loading: string;
+    emptyTitle: string;
+    emptyDesc: string;
+    authRequiredDesc: string;
+    nameCol: string;
+    usernameCol: string;
+    emailCol: string;
+    dobCol: string;
+    createdCol: string;
+    createdToast: string;
+    studentsCount: string;
+  };
   studentExam: {
     loadingExam: string;
     retriesAllowed: string;
@@ -240,6 +264,12 @@ export interface Translations {
     submitDialogTitle: string;
     submitDialogDesc: string;
     submitDialogConfirm: string;
+    loginRequiredTitle: string;
+    loginRequiredDesc: string;
+    signInToContinue: string;
+    signedInAs: string;
+    tutorPreviewNotice: string;
+    switchAccountBtn: string;
   };
   errors: {
     400: string;

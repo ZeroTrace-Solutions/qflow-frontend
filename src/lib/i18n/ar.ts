@@ -20,6 +20,8 @@ export const ar: Translations = {
     next: "التالي",
     copy: "نسخ",
     copied: "تم النسخ",
+    copyLink: "نسخ الرابط",
+    linkCopied: "تم نسخ رابط الاختبار",
     remove: "إزالة",
     close: "إغلاق",
     optional: "اختياري",
@@ -36,6 +38,7 @@ export const ar: Translations = {
   },
   nav: {
     exams: "الاختبارات",
+    students: "الطلاب",
     apiKeys: "مفاتيح API",
     signIn: "تسجيل الدخول",
     signOut: "تسجيل الخروج",
@@ -83,6 +86,8 @@ export const ar: Translations = {
     signInTab: "دخول",
     signUpTab: "حساب جديد",
     email: "البريد الإلكتروني",
+    emailOrUsername: "اسم المستخدم أو البريد الإلكتروني",
+    emailOrUsernamePlaceholder: "sara_2026 أو you@example.com",
     password: "كلمة المرور",
     passwordMinHint: "(8 أحرف على الأقل)",
     fullName: "الاسم الكامل",
@@ -217,6 +222,27 @@ export const ar: Translations = {
     revokeDesc: "سيتوقف هذا المفتاح عن العمل فورًا لجميع الطلبات.",
     revokeConfirmBtn: "إلغاء المفتاح",
   },
+  students: {
+    title: "الطلاب",
+    subtitle: "أنشئ حسابات الطلاب وأدرها لفصولك الدراسية.",
+    addStudent: "إضافة طالب",
+    createTitle: "إنشاء حساب طالب",
+    createDesc:
+      "يمكن للطالب تسجيل الدخول فورًا باستخدام اسم المستخدم (أو البريد) وكلمة المرور.",
+    generatePassword: "توليد تلقائي",
+    loading: "جارٍ تحميل الطلاب...",
+    emptyTitle: "لا يوجد طلاب بعد",
+    emptyDesc: "أنشئ حسابات الطلاب هنا ليتمكنوا من دخول اختباراتك.",
+    authRequiredDesc:
+      "سجّل دخولك كمعلم أو أضف مفتاح X-API-Key لإدارة الطلاب.",
+    nameCol: "الاسم",
+    usernameCol: "اسم المستخدم",
+    emailCol: "البريد الإلكتروني",
+    dobCol: "تاريخ الميلاد",
+    createdCol: "تاريخ الإنشاء",
+    createdToast: "تم إنشاء حساب الطالب بنجاح.",
+    studentsCount: "طالب",
+  },
   studentExam: {
     loadingExam: "جارٍ تحميل الاختبار",
     retriesAllowed: "يمكن إعادة المحاولة",
@@ -250,6 +276,14 @@ export const ar: Translations = {
     submitDialogTitle: "تسليم الاختبار؟",
     submitDialogDesc: "بعد التسليم سيتم تصحيح محاولتك فورًا.",
     submitDialogConfirm: "تسليم وتصحيح",
+    loginRequiredTitle: "سجّل دخولك لبدء الاختبار",
+    loginRequiredDesc:
+      "أدخل اسم المستخدم (أو البريد الإلكتروني) وكلمة المرور لدخول الاختبار. طالب جديد؟ أنشئ حسابًا مجانيًا بالأسفل.",
+    signInToContinue: "تسجيل الدخول والمتابعة",
+    signedInAs: "مسجّل دخول باسم",
+    tutorPreviewNotice:
+      "أنت تتصفح هذا الاختبار بحساب معلم. يرجى تسجيل الدخول بحساب طالب لبدء المحاولة.",
+    switchAccountBtn: "التبديل إلى حساب طالب",
   },
   errors: {
     400: "تحقق من الحقول الموضحة وحاول مرة أخرى.",
