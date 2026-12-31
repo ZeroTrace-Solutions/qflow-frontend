@@ -10,6 +10,7 @@ import type {
   CreatedApiKeyResponse,
   CreateExamRequest,
   CreateQuestionRequest,
+  CreateStudentRequest,
   ErrorResponse,
   ExamQuestionResponse,
   ExamResponse,
@@ -20,6 +21,7 @@ import type {
   QuestionResponse,
   RegisterRequest,
   SaveAnswerRequest,
+  StudentResponse,
   UpdateExamRequest,
 } from "./types";
 
@@ -290,5 +292,17 @@ export const apiKeysApi = {
   revoke: (id: string) =>
     apiFetch<ApiKeyResponse>(`/api-keys/${id}`, {
       method: "DELETE",
+    }),
+};
+
+export const studentsApi = {
+  list: (page = 0, size = 20) =>
+    apiFetch<PageResponse<StudentResponse>>(
+      `/students?page=${page}&size=${size}`
+    ),
+  create: (payload: CreateStudentRequest) =>
+    apiFetch<StudentResponse>("/students", {
+      method: "POST",
+      body: JSON.stringify(payload),
     }),
 };

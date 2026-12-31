@@ -176,6 +176,24 @@ export interface CreateApiKeyRequest {
   roles?: string[];
 }
 
+export interface CreateStudentRequest {
+  username: string; // 3..100 chars, unique
+  email: string; // valid email, unique
+  password: string; // min 8 chars
+  name: string; // full display name
+  dob?: string | null; // optional ISO date (YYYY-MM-DD)
+}
+
+export interface StudentResponse {
+  id: string;
+  username: string;
+  email: string;
+  name: string;
+  dob: string | null;
+  createdById: string | null;
+  createdAt: string;
+}
+
 export type AccountRole = "TUTOR" | "STUDENT";
 
 export interface RegisterRequest {
@@ -188,7 +206,8 @@ export interface RegisterRequest {
 }
 
 export interface LoginRequest {
-  email: string;
+  email?: string; // provide email OR username
+  username?: string; // students (and tutors) can log in by username
   password: string;
 }
 
