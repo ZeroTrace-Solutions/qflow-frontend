@@ -11,11 +11,13 @@ import {
   Copy,
   FileEdit,
   KeyRound,
+  Link2,
   ListChecks,
   Loader2,
   Plus,
   RefreshCw,
   Trophy,
+  Users,
   X,
 } from "lucide-react";
 import { examsApi } from "@/lib/api";
@@ -136,6 +138,13 @@ export default function TutorDashboardPage() {
     else toastError("Could not copy to clipboard.");
   };
 
+  const handleCopyShareLink = async (code: string) => {
+    const url = `${window.location.origin}/exam/${encodeURIComponent(code)}`;
+    const ok = await copyToClipboard(url);
+    if (ok) success(t.common.linkCopied);
+    else toastError("Could not copy to clipboard.");
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       {/* Header Row */}
@@ -147,6 +156,13 @@ export default function TutorDashboardPage() {
           <p className="mt-1 text-sm text-[#5a6573]">{t.tutor.subtitle}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/tutor/students"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e6eb] bg-white px-3 py-2 text-xs font-medium text-[#0b0f14] transition-colors hover:bg-[#f7f8fa]"
+          >
+            <Users className="h-3.5 w-3.5" />
+            {t.nav.students}
+          </Link>
           <Link
             href="/tutor/api-keys"
             className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e6eb] bg-white px-3 py-2 text-xs font-medium text-[#0b0f14] transition-colors hover:bg-[#f7f8fa]"
@@ -487,17 +503,30 @@ export default function TutorDashboardPage() {
                               : "Always open"}
                           </span>
                           {exam.shareCode && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleCopyShareCode(exam.shareCode!)
-                              }
-                              className="inline-flex items-center gap-1 rounded border border-[#e2e6eb] bg-[#f7f8fa] px-2 py-0.5 font-mono text-[11px] font-medium text-[#0b0f14] transition-colors hover:border-[#1b4a80] hover:text-[#1b4a80]"
-                              title="Copy share code"
-                            >
-                              {exam.shareCode}
-                              <Copy className="h-3 w-3" />
-                            </button>
+                            <div className="inline-flex flex-wrap items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleCopyShareCode(exam.shareCode!)
+                                }
+                                className="inline-flex items-center gap-1 rounded border border-[#e2e6eb] bg-[#f7f8fa] px-2 py-0.5 font-mono text-[11px] font-medium text-[#0b0f14] transition-colors hover:border-[#1b4a80] hover:text-[#1b4a80]"
+                                title="Copy share code"
+                              >
+                                {exam.shareCode}
+                                <Copy className="h-3 w-3" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleCopyShareLink(exam.shareCode!)
+                                }
+                                className="inline-flex items-center gap-1 rounded border border-[#c5d7ec] bg-[#eef4fb] px-2 py-0.5 text-[11px] font-medium text-[#1b4a80] transition-colors hover:bg-[#e1ecf8]"
+                                title="Copy direct exam link"
+                              >
+                                <Link2 className="h-3 w-3" />
+                                {t.common.copyLink}
+                              </button>
+                            </div>
                           )}
                         </div>
                       </div>
