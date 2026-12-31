@@ -9,6 +9,7 @@ import {
   LogIn,
   LogOut,
   Settings2,
+  Users,
 } from "lucide-react";
 import { useAuth } from "./AuthContext";
 import { useLanguage } from "./LanguageContext";
@@ -22,7 +23,10 @@ export function Header() {
   const { success } = useToast();
 
   const isTutor =
-    pathname.startsWith("/tutor") && !pathname.startsWith("/tutor/api-keys");
+    pathname.startsWith("/tutor") &&
+    !pathname.startsWith("/tutor/api-keys") &&
+    !pathname.startsWith("/tutor/students");
+  const isStudents = pathname.startsWith("/tutor/students");
   const isApiKeys = pathname.startsWith("/tutor/api-keys");
   const isAuthPage = pathname.startsWith("/auth");
 
@@ -66,6 +70,17 @@ export function Header() {
             >
               <LayoutDashboard className="h-3.5 w-3.5" />
               {t.nav.exams}
+            </Link>
+            <Link
+              href="/tutor/students"
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                isStudents
+                  ? "bg-[#eef4fb] text-[#1b4a80]"
+                  : "text-[#5a6573] hover:bg-[#f7f8fa] hover:text-[#0b0f14]"
+              }`}
+            >
+              <Users className="h-3.5 w-3.5" />
+              {t.nav.students}
             </Link>
             <Link
               href="/tutor/api-keys"
