@@ -8,6 +8,7 @@ import {
   Copy,
   ExternalLink,
   Globe,
+  Link2,
   Loader2,
   Save,
   Trash2,
@@ -174,6 +175,13 @@ function ExamBuilderContent() {
     if (ok) success(`Copied ${code}`);
   };
 
+  const handleCopyLink = async (code: string) => {
+    const url = `${window.location.origin}/exam/${encodeURIComponent(code)}`;
+    const ok = await copyToClipboard(url);
+    if (ok) success(t.common.linkCopied);
+    else toastError("Could not copy to clipboard.");
+  };
+
   if (loading) {
     return (
       <div className="mx-auto flex max-w-6xl items-center justify-center px-4 py-24 text-sm text-[#5a6573]">
@@ -220,10 +228,20 @@ function ExamBuilderContent() {
                 <button
                   type="button"
                   onClick={() => handleCopyCode(exam.shareCode!)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#c5d7ec] bg-[#eef4fb] px-3 py-2 font-mono text-xs font-semibold text-[#1b4a80] hover:bg-[#e1ecf8]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e6eb] bg-[#f7f8fa] px-3 py-2 font-mono text-xs font-semibold text-[#0b0f14] hover:border-[#1b4a80] hover:text-[#1b4a80]"
+                  title="Copy share code"
                 >
                   {exam.shareCode}
                   <Copy className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleCopyLink(exam.shareCode!)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#c5d7ec] bg-[#eef4fb] px-3 py-2 text-xs font-medium text-[#1b4a80] hover:bg-[#e1ecf8]"
+                  title="Copy direct exam link"
+                >
+                  <Link2 className="h-3.5 w-3.5" />
+                  {t.common.copyLink}
                 </button>
                 <Link
                   href={`/exam/${exam.shareCode}`}
